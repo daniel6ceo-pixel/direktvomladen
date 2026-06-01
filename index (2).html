@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datenschutzrichtlinie – direktvomladen.de</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --g: #1b6b3a;
+    --g2: #27a356;
+    --cream: #f8f4ee;
+    --warm: #fdfaf6;
+    --ink: #141414;
+    --muted: #6b6b6b;
+    --border: rgba(0,0,0,0.08);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Outfit', sans-serif; background: var(--warm); color: var(--ink); }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5%;
+    background: rgba(253,250,246,0.93);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 900;
+    color: var(--g); text-decoration: none;
+  }
+  .logo span { color: var(--ink); }
+  .nav-back {
+    font-size: 0.85rem; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--g); }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 8rem 5% 6rem;
+  }
+
+  .page-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: #e6f4ec; color: var(--g);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; letter-spacing: -0.03em;
+    line-height: 1.1; margin-bottom: 0.75rem;
+  }
+
+  .last-updated {
+    font-size: 0.85rem; color: var(--muted);
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .toc {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+  }
+  .toc h3 {
+    font-size: 0.85rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin-bottom: 1rem;
+  }
+  .toc ol {
+    list-style: none; counter-reset: toc-counter;
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .toc ol li { counter-increment: toc-counter; }
+  .toc ol li a {
+    font-size: 0.9rem; color: var(--g);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .toc ol li a::before {
+    content: counter(toc-counter) ".";
+    font-weight: 700; color: var(--muted);
+    font-size: 0.78rem; min-width: 18px;
+  }
+  .toc ol li a:hover { text-decoration: underline; }
+
+  .section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 5rem;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1.5px solid var(--border);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section h3 {
+    font-size: 1rem; font-weight: 700;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--ink);
+  }
+  .section p {
+    font-size: 0.92rem; color: var(--muted);
+    line-height: 1.8; margin-bottom: 0.75rem;
+  }
+  .section ul {
+    list-style: none; margin-bottom: 0.75rem;
+  }
+  .section ul li {
+    font-size: 0.92rem; color: var(--muted);
+    line-height: 1.7; padding: 0.3rem 0;
+    padding-left: 1.2rem; position: relative;
+  }
+  .section ul li::before {
+    content: '–';
+    position: absolute; left: 0;
+    color: var(--g2);
+  }
+  .section a { color: var(--g); text-decoration: none; }
+  .section a:hover { text-decoration: underline; }
+
+  .highlight-box {
+    background: #e6f4ec;
+    border-left: 3px solid var(--g2);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+  }
+  .highlight-box p { color: var(--ink) !important; font-weight: 500; margin: 0; }
+
+  .contact-box {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-top: 1rem;
+  }
+  .contact-box p { margin: 0; }
+  .contact-box strong { color: var(--ink); display: block; margin-bottom: 0.5rem; }
+
+  footer {
+    background: #141414; color: rgba(255,255,255,0.4);
+    padding: 2rem 5%; text-align: center;
+    font-size: 0.8rem;
+  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin: 0 0.5rem; }
+  footer a:hover { color: var(--g2); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">direkt<span>vomladen</span></a>
+  <a class="nav-back" href="/">← Zurück zur Startseite</a>
+</nav>
+
+<div class="page">
+
+  <div class="page-badge">Rechtliches</div>
+  <h1>Datenschutz&shy;richtlinie</h1>
+  <p class="last-updated">Zuletzt aktualisiert: Juni 2025 · Gültig für direktvomladen.de und alle verbundenen Dienste</p>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h3>Inhalt</h3>
+    <ol>
+      <li><a href="#verantwortlicher">Verantwortlicher</a></li>
+      <li><a href="#erhobene-daten">Welche Daten wir erheben</a></li>
+      <li><a href="#whatsapp">WhatsApp Business API</a></li>
+      <li><a href="#meta">Meta / Facebook Integration</a></li>
+      <li><a href="#zweck">Zweck der Datenverarbeitung</a></li>
+      <li><a href="#weitergabe">Weitergabe an Dritte</a></li>
+      <li><a href="#speicherung">Speicherdauer</a></li>
+      <li><a href="#rechte">Ihre Rechte</a></li>
+      <li><a href="#cookies">Cookies & Tracking</a></li>
+      <li><a href="#kontakt">Kontakt & Widerspruch</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div class="section" id="verantwortlicher">
+    <h2>1. Verantwortlicher</h2>
+    <p>Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) und anderer nationaler Datenschutzgesetze sowie sonstiger datenschutzrechtlicher Bestimmungen ist:</p>
+    <div class="contact-box">
+      <strong>Direktvomladen</strong>
+      <p>Deutschland<br>
+      E-Mail: <a href="mailto:hallo@direktvomladen.de">hallo@direktvomladen.de</a><br>
+      Telefon: <a href="tel:+4917717274461">0177 17 27 446</a></p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="section" id="erhobene-daten">
+    <h2>2. Welche Daten wir erheben</h2>
+    <p>Wir erheben und verarbeiten folgende personenbezogene Daten:</p>
+    <h3>Bei Nutzung unserer Website</h3>
+    <ul>
+      <li>IP-Adresse (anonymisiert)</li>
+      <li>Datum und Uhrzeit des Zugriffs</li>
+      <li>Aufgerufene Seiten und Unterseiten</li>
+      <li>Browsertyp und Betriebssystem</li>
+    </ul>
+    <h3>Bei Kontaktaufnahme (WhatsApp / E-Mail)</h3>
+    <ul>
+      <li>Name und Firmenname</li>
+      <li>Telefonnummer / WhatsApp-Nummer</li>
+      <li>E-Mail-Adresse</li>
+      <li>Inhalt der Nachrichten</li>
+    </ul>
+    <h3>Bei Vertragsabschluss (Zahlungsdaten via Mollie)</h3>
+    <ul>
+      <li>Rechnungsadresse</li>
+      <li>Zahlungsmethode (wird ausschließlich von Mollie verarbeitet)</li>
+      <li>Transaktions-ID</li>
+    </ul>
+    <h3>Daten Ihrer Endkunden (Restaurantbetreiber als Auftraggeber)</h3>
+    <p>Als Betreiber des WhatsApp-Bestellsystems verarbeiten wir im Auftrag unserer Kunden (Restaurants) Bestelldaten deren Endkunden. Diese Daten umfassen Bestellhistorie und Telefonnummern und werden ausschließlich zur Bereitstellung des Bestellsystems verwendet. Restaurants sind in diesem Verhältnis selbst Verantwortliche gemäß DSGVO.</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="section" id="whatsapp">
+    <h2>3. WhatsApp Business API</h2>
+    <p>Unser Bestellsystem basiert auf der WhatsApp Business API von Meta Platforms Ireland Limited, 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irland.</p>
+    <div class="highlight-box">
+      <p>Durch die Nutzung des WhatsApp-Bestellsystems stimmen Endkunden den Datenschutzbestimmungen von WhatsApp zu. Wir empfehlen Restaurantbetreibern, ihre Kunden darüber zu informieren.</p>
+    </div>
+    <p>Bei der Nutzung der WhatsApp Business API werden Nachrichten über die Server von Meta übertragen. Meta kann dabei Metadaten wie Zeitstempel und Telefonnummern verarbeiten. Die Datenschutzrichtlinie von WhatsApp ist einsehbar unter: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank">whatsapp.com/legal/privacy-policy</a></p>
+    <h3>Rechtsgrundlage</h3>
+    <p>Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bereitstellung eines effizienten Bestellsystems).</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="section" id="meta">
+    <h2>4. Meta / Facebook Integration</h2>
+    <p>Zur Nutzung der WhatsApp Business API ist direktvomladen.de als App bei Meta registriert. Im Rahmen dieser Integration gelten folgende Grundsätze:</p>
+    <ul>
+      <li>Wir erheben keine Daten zu Werbezwecken über Meta-Dienste</li>
+      <li>Wir geben keine Nutzerdaten zu Werbezwecken an Meta weiter</li>
+      <li>Der Zugriff auf WhatsApp-Daten erfolgt ausschließlich zur Bereitstellung des Bestellsystems</li>
+      <li>Wir speichern keine WhatsApp-Nachrichteninhalte über die unmittelbare Bestellabwicklung hinaus</li>
+    </ul>
+    <p>Meta verarbeitet Daten gemäß seiner eigenen Datenschutzrichtlinie: <a href="https://www.facebook.com/privacy/policy" target="_blank">facebook.com/privacy/policy</a></p>
+    <h3>Löschung von Meta-Daten</h3>
+    <p>Nutzer können jederzeit die Löschung ihrer über Meta-Dienste verarbeiteten Daten beantragen. Wenden Sie sich hierzu an: <a href="mailto:hallo@direktvomladen.de">hallo@direktvomladen.de</a></p>
+  </div>
+
+  <!-- 5 -->
+  <div class="section" id="zweck">
+    <h2>5. Zweck der Datenverarbeitung</h2>
+    <p>Wir verarbeiten personenbezogene Daten ausschließlich zu folgenden Zwecken:</p>
+    <ul>
+      <li>Bereitstellung und Betrieb des WhatsApp-Bestellsystems</li>
+      <li>Vertragsabwicklung und Rechnungsstellung</li>
+      <li>Kundenbetreuung und Support</li>
+      <li>Verbesserung unserer Dienste</li>
+      <li>Erfüllung gesetzlicher Pflichten (z.B. Aufbewahrungsfristen für Rechnungen)</li>
+    </ul>
+    <p>Eine Verarbeitung zu anderen Zwecken — insbesondere zu Werbezwecken Dritter — findet nicht statt.</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="section" id="weitergabe">
+    <h2>6. Weitergabe an Dritte</h2>
+    <p>Eine Weitergabe Ihrer personenbezogenen Daten an Dritte erfolgt nur in folgenden Fällen:</p>
+    <h3>Eingesetzte Dienstleister (Auftragsverarbeiter)</h3>
+    <ul>
+      <li><strong>Meta / WhatsApp</strong> — Betrieb der Messaging-Infrastruktur</li>
+      <li><strong>Mollie B.V.</strong> — Zahlungsabwicklung (Kerkstraat 149, 1017 GH Amsterdam)</li>
+      <li><strong>Netlify Inc.</strong> — Hosting der Website</li>
+      <li><strong>Zoho Corporation</strong> — CRM und E-Mail-Kommunikation</li>
+    </ul>
+    <p>Mit allen Dienstleistern bestehen Auftragsverarbeitungsverträge gemäß Art. 28 DSGVO. Eine Weitergabe zu kommerziellen Zwecken findet nicht statt.</p>
+    <h3>Gesetzliche Verpflichtung</h3>
+    <p>Eine Weitergabe kann erfolgen, wenn wir gesetzlich dazu verpflichtet sind (z.B. auf Anfrage von Strafverfolgungsbehörden).</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="section" id="speicherung">
+    <h2>7. Speicherdauer</h2>
+    <ul>
+      <li><strong>Bestelldaten:</strong> Für die Dauer des Vertragsverhältnisses + 3 Jahre</li>
+      <li><strong>Rechnungsdaten:</strong> 10 Jahre (gesetzliche Aufbewahrungspflicht §147 AO)</li>
+      <li><strong>Kommunikationsdaten:</strong> 2 Jahre nach letztem Kontakt</li>
+      <li><strong>Website-Zugriffsdaten:</strong> 7 Tage (Server-Logs)</li>
+    </ul>
+    <p>Nach Ablauf der jeweiligen Fristen werden die Daten automatisch gelöscht oder anonymisiert.</p>
+  </div>
+
+  <!-- 8 -->
+  <div class="section" id="rechte">
+    <h2>8. Ihre Rechte</h2>
+    <p>Als betroffene Person haben Sie folgende Rechte gemäß DSGVO:</p>
+    <ul>
+      <li><strong>Auskunftsrecht</strong> (Art. 15 DSGVO) — Welche Daten wir über Sie gespeichert haben</li>
+      <li><strong>Berichtigungsrecht</strong> (Art. 16 DSGVO) — Korrektur unrichtiger Daten</li>
+      <li><strong>Löschungsrecht</strong> (Art. 17 DSGVO) — "Recht auf Vergessenwerden"</li>
+      <li><strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO)</li>
+      <li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO)</li>
+      <li><strong>Widerspruchsrecht</strong> (Art. 21 DSGVO)</li>
+    </ul>
+    <p>Zur Ausübung Ihrer Rechte wenden Sie sich an: <a href="mailto:hallo@direktvomladen.de">hallo@direktvomladen.de</a></p>
+    <p>Sie haben außerdem das Recht, sich bei der zuständigen Datenschutzaufsichtsbehörde zu beschweren. In Deutschland ist dies der jeweilige Landesbeauftragte für Datenschutz.</p>
+  </div>
+
+  <!-- 9 -->
+  <div class="section" id="cookies">
+    <h2>9. Cookies & Tracking</h2>
+    <p>Unsere Website verwendet ausschließlich technisch notwendige Cookies die für den Betrieb der Website erforderlich sind. Es werden keine Tracking-Cookies, Werbe-Cookies oder Cookies von Drittanbietern zu Analysezwecken eingesetzt.</p>
+    <div class="highlight-box">
+      <p>Wir verzichten bewusst auf Google Analytics, Facebook Pixel und ähnliche Tracking-Tools. Ihre Privatsphäre ist uns wichtig.</p>
+    </div>
+    <h3>Zoho SalesIQ Chat-Widget</h3>
+    <p>Unsere Website nutzt das Chat-Widget von Zoho SalesIQ. Wenn Sie den Chat verwenden, werden Ihre Nachrichten und technische Daten (IP-Adresse, Browser) an Zoho übermittelt. Die Datenschutzrichtlinie von Zoho finden Sie unter: <a href="https://www.zoho.com/privacy.html" target="_blank">zoho.com/privacy.html</a></p>
+  </div>
+
+  <!-- 10 -->
+  <div class="section" id="kontakt">
+    <h2>10. Kontakt & Widerspruch</h2>
+    <p>Bei Fragen zum Datenschutz, zur Ausübung Ihrer Rechte oder zum Widerruf einer erteilten Einwilligung wenden Sie sich bitte an:</p>
+    <div class="contact-box">
+      <strong>Datenschutzkontakt direktvomladen</strong>
+      <p>
+        E-Mail: <a href="mailto:hallo@direktvomladen.de">hallo@direktvomladen.de</a><br>
+        Telefon: <a href="tel:+4917717274461">0177 17 27 446</a><br>
+        WhatsApp: <a href="https://wa.me/4917717274461">Chat starten</a>
+      </p>
+    </div>
+    <p style="margin-top:1rem">Wir bearbeiten Ihr Anliegen innerhalb von 72 Stunden.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 Direktvomladen · 
+    <a href="/">Startseite</a> · 
+    <a href="/#impressum">Impressum</a> · 
+    <a href="/datenschutz.html">Datenschutz</a>
+  </p>
+</footer>
+
+</body>
+</html>
